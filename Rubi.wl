@@ -86,7 +86,7 @@ RubiClearMemoryImages[] :=
   Map[DeleteFile,files]]
 
 LoadRules::inv = "Could not load file or section: ``";
-LoadRules[fileName_String /; FileExtension[fileName] =!= "m"] := LoadRules[FileNameJoin[{$ruleDir, fileName <> ".wl"}]];
+LoadRules[fileName_String /; FileExtension[fileName] =!= "wl"] := LoadRules[FileNameJoin[{$ruleDir, fileName <> ".wl"}]];
 LoadRules[fileName_String /; FileExistsQ[fileName]] := (
   DebugPrint["Loading " <> FileBaseName@fileName <> ".wl..."];
   Get[fileName];
